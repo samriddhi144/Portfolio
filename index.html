@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- AOS CSS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:100,200,300,regular,500,600,700,800,900,
+    100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic" rel="stylesheet" />
+  <!--<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">-->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @keyframes gradientBackground {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .animate-gradient {
+      background: linear-gradient(-45deg, #330020, #3f0132, #063316, #010d76);
+      background-size: 400% 400%;
+      animation: gradientBackground 15s ease infinite;
+    }
+
+    @keyframes slide-in-left {
+      0% {
+        transform: translateX(-100%);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slide-in-right {
+      0% {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateX(0);
+        /* ✅ properly ends at original position */
+        opacity: 1;
+      }
+    }
+
+    @keyframes slide-in-top {
+      0% {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .animate-slide-in-left {
+      animation: slide-in-left 2s ease-out forwards;
+    }
+
+    .animate-slide-in-right {
+      animation: slide-in-right 2s ease-out forwards;
+    }
+
+    .animate-slide-in-top {
+      animation: slide-in-top 2s ease-out forwards;
+    }
+
+
+
+    .reveal,
+    .reveal-right-to-left,
+    .reveal-top-to-bottom,
+    .reveal-bottom-to-top {
+      opacity: 0;
+      transition: all 1.5s ease-out;
+    }
+
+    .reveal-bottom-to-top {
+
+      transform: translateY(60px);
+      /* 👈 Starts lower */
+
+    }
+
+
+    /* Slide in from the left */
+    .reveal {
+      transform: translateX(-80px);
+    }
+
+    /* Slide in from the right */
+    .reveal-right-to-left {
+      transform: translateX(80px);
+    }
+
+    /* Slide in from the top */
+    .reveal-top-to-bottom {
+      transform: translateY(-80px);
+    }
+
+    /* Final state when visible */
+    .visible {
+      opacity: 1;
+      transform: translateX(0) translateY(0);
+    }
+  </style>
+</head>
+
+
+
+<script>
+  function revealOnScroll() {
+    const reveals = document.querySelectorAll('.reveal, .reveal-right-to-left, .reveal-bottom-to-top');
+    for (const el of reveals) {
+      const windowHeight = window.innerHeight;
+      const elementTop = el.getBoundingClientRect().top;
+      const elementVisible = 50;
+
+      if (elementTop < windowHeight - elementVisible) {
+        el.classList.add('visible');
+      } else {
+        el.classList.remove('visible');
+      }
+    }
+  }
+
+  window.addEventListener('scroll', revealOnScroll);
+  window.addEventListener('load', revealOnScroll);
+</script>
+
+
+
+
+
+<body class="min-h-screen w-full animate-gradient  flex justify-center ">
+  <div>
+    <!-- Fixed Top Navigation -->
+    <header class="fixed scroll-smooth top-0 left-0 w-full z-50 px-4 sm:px-8 py-6 sm:py-11  ">
+      <div class="flex flex-wrap justify-center gap-3 sm:space-x-6 sm:flex-nowrap ">
+        <a href="#home"
+          class="border border-neutral-500 py-2 px-5 text-neutral-500 hover:bg-zinc-950
+            transition duration-200 hover:text-white hover:border-white rounded-full text-sm  font-bold w-auto animate-slide-in-top"
+          style="animation-delay: 0s; animation-duration: 1s;">Home</a>
+        <a href="#me" class="border border-neutral-500 py-2 px-5 text-neutral-500  hover:bg-zinc-950 rounded-full text-sm 
+            transition duration-200 hover:text-white hover:border-white font-bold w-auto animate-slide-in-top"
+          style="animation-delay: 0s; animation-duration: 1.5s;">About Me</a>
+        <a href="#projects" class="border border-neutral-500 py-2 px-5 text-neutral-500  hover:bg-zinc-950 rounded-full text-sm 
+            transition duration-200 hover:text-white hover:border-white font-bold w-auto animate-slide-in-top"
+          style="animation-delay: 0s; animation-duration: 2s;">Projects </a>
+        <a href="#res" class="border border-neutral-500 py-2 px-5 text-neutral-500  hover:bg-zinc-950 rounded-full text-sm 
+            transition duration-200 hover:text-white hover:border-white  font-bold w-auto animate-slide-in-top"
+          style="animation-delay: 0s; animation-duration: 2.5s;">Resume</a>
+        <a href="#contact"
+          class="border border-neutral-500 py-2 px-5 text-neutral-500 hover:bg-zinc-950 
+        rounded-full text-sm transition duration-200 hover:text-white hover:border-white font-bold w-auto inline-block animate-slide-in-top"
+          style="animation-delay: 0s; animation-duration: 3s;">
+          Contact
+        </a>
+
+
+
+      </div>
+      <a href="#contact" class="fixed top-4 sm:top-11 right-4 sm:right-10 py-2 px-3 sm:px-4 text-sm sm:text-lg rounded-full font-bold text-black 
+              bg-gradient-to-r from-fuchsia-900 to-pink-600 
+              hover:from-fuchsia-950 hover:to-pink-700 animate-slide-in-right">
+        Let's Talk
+      </a>
+    </header>
+
+
+
+
+    <!-- Fixed Sidebar -->
+    <aside
+      class="fixed top-6 left-4 sm:top-11 sm:left-12 h-auto sm:h-120 w-72 sm:w-80 bg-black text-white p-3 sm:p-4 shadow-lg z-10 rounded-md justify-end animate-slide-in-left">
+      <div class="flex space-x-1">
+        <a href="/" class="pr-2 px-5">
+          <img src="download copy.jpg " class="h-20 rounded-xl opacity-50 animate-slide-in-left" />
+        </a>
+        <div class="text-white text-3xl px-1 animate-slide-in-left">Samriddhi <br> Gupta</div>
+      </div>
+      <div href="/" class="justify-center items-center py-6 pr-2 px-5">
+        <img src="MEME.jpeg" class="h-60 w-60 rounded-xl animate-slide-in-left" />
+        <div class="text-xl py-7 px-1 animate-slide-in-left">UI/UX Designer <br> and frontend developer</div>
+        <ul>
+          <li class="text-neutral-500 animate-slide-in-left"> Lives in</li>
+          <li class="text-white text-lg animate-slide-in-left"> India</li>
+        </ul>
+        <div class="py-1"></div> <br>
+        <button class="animate-slide-in-left"> <a href="#contact" class=" py-2 px-5 text-lg rounded-lg font-bold text-black w-auto transition duration-200
+                   bg-gradient-to-r from-fuchsia-900 to-pink-600 
+                    hover:from-fuchsia-950 hover:to-pink-700 ">
+            Let's work together
+          </a></button>
+
+
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <!-- Wrapper to push content to bottom -->
+    <main class="grid justify-end items-center h-screen pr-32 pl-[10rem] pt-2" id="home">
+      <div
+        class="opacity-50 max-w-4xl mt-16 h-170 rounded-xl overflow-hidden shadow-lg bg-black p-4 animate-slide-in-right">
+        <div class="mt-4">
+          <h2 class="text-5xl font-semibold text-white reveal">I'm Samriddhi Gupta
+            <br>Frontend developer and <br>digital designer
+          </h2>
+          <br>
+          <p class="text-gray-600 mt-2">“I’m a passionate Frontend Developer and UI/UX Designer,
+            dedicated to crafting
+            visually engaging and user-friendly digital experiences. With a foundation in HTML, CSS, C, MySQL JavaScript
+            and full stack development with working models. I blend clean code with intuitive design to build
+            responsive, accessible, and modern interfaces that users love.”</p> <br>
+          <a href="#projects"
+            class="cursor-pointer mt-4 bg-zinc-500 hover:bg-neutral-600 text-white px-4 py-2 rounded-lg transition duration-200 ">
+            My Works
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <section class="flex justify-end pr-[7rem] pt-[7rem] pb-[3rem]" id="me">
+      <!-- Left Column (About Section) -->
+      <article class="space-y-4 mt-4 reveal">
+        <!-- About Me Button -->
+        <button
+          class="border border-neutral-500 py-2 px-9 text-neutral-500 hover:bg-zinc-950
+                   transition duration-200 hover:text-white hover:border-white rounded-full text-sm font-bold cursor-pointer reveal">
+          About Me
+        </button>
+
+        <div class="text-neutral-700 reveal">Email
+          <p class="text-neutral-500 reveal">samriddhig1406@gmail.com</p>
+        </div>
+
+        <div class="text-neutral-700 reveal">Phone
+          <p class="text-neutral-500 reveal">+91 9569118228</p>
+        </div>
+
+        <!-- About Me Paragraph -->
+        <div class="opacity-50 max-w-xl mt-10 h-auto rounded-xl overflow-hidden shadow-lg bg-black p-7">
+          <p class="text-2xl text-white italic reveal">
+            "Turning ideas into interactive and intuitive digital products is what I love to do."
+          </p>
+          <br>
+          <p class="text-xl text-neutral-500 reveal">
+            I'm a Frontend Developer currently working as an intern, building
+            responsive and visually appealing user interfaces.
+            I’m passionate about combining clean code with creative design, using tools like HTML, CSS, Tailwind CSS,
+            JavaScript, Mysql and React.
+            I'm eager to learn, grow, and contribute to real-world projects that deliver great user experiences.
+          </p>
+        </div>
+      </article>
+
+      <!-- Right Column (Cards) -->
+      <div class="opacity-50 rounded-xl flex flex-col items-end gap-6 p-4 ml-8">
+        <!-- Card 1 -->
+        <div class="w-64 h-60 bg-black rounded-xl shadow-lg overflow-hidden reveal-right-to-left">
+          <img src="frontpic.jpeg" alt="Card Image" class="w-full h-2/3 object-cover">
+          <div class="p-2">
+            <h2 class="text-xl text-white font-semibold reveal-right-to-left"> Frontend development</h2>
+            <p class="text-gray-600 text-sm mt-1 reveal-right-to-left">Worked with HTML/CSS</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="w-64 h-64 bg-black rounded-xl shadow-lg overflow-hidden reveal-right-to-left">
+          <img src="designngraphic.jpeg" alt="Card Image" class="w-full h-2/3 object-cover">
+          <div class="p-2">
+            <h2 class="text-lg text-white font-semibold reveal-right-to-left">Digital art & graphic design</h2>
+            <p class="text-gray-600 text-sm mt-1 reveal-right-to-left">By Adobe PS, Canva and ibisPaintX</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="grid relative pr-[7rem] pt-[8rem] pb-[40rem] reveal" id="projects">
+      <div class="ml-[46vh] reveal">
+        <button
+          class="border border-neutral-500 py-2 px-9 text-neutral-500 hover:bg-zinc-950
+                   transition duration-200 hover:text-white hover:border-white rounded-full text-sm font-bold cursor-pointer reveal">
+          Projects
+        </button>
+      </div>
+      <div
+        class="opacity-70 rounded-xl grid grid-cols-3 gap-4 px-8 py-6 bg-black w-[64rem] absolute  top-[200px] left-[340px] reveal-bottom-to-top">
+        <!-- Card 1 -->
+        <div class="bg-pink-950 rounded-lg shadow-md overflow-hidden flex flex-col h-[26rem] reveal-right-to-left">
+          <img src="logo.bms..png" alt="Card Image" class="w-full h-39 object-cover" />
+          <div class="p-4 flex flex-col justify-between h-full">
+            <h2 class="text-lg text-neutral-100 font-semibold mb-1 reveal-right-to-left">BookMyStay website frontend
+            </h2><br>
+            <p class="text-sm text-neutral-400 flex-grow reveal-right-to-left">
+              It allows users to choose their stay according to their preferences by providing multiple filtering
+              options.
+              This was built using HTML, Tailwind CSS, and custom CSS.
+            </p>
+            <button
+              class="mt-4 bg-zinc-500 hover:bg-neutral-600 text-white px-4 py-2 rounded-lg transition duration-200 reveal-right-to-left">
+              EXPLORE
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-pink-950 rounded-lg shadow-md overflow-hidden flex flex-col reveal-right-to-left">
+          <div class="bg-[url('./gggg.jpg')] w-full h-full bg-cover"></div>
+          <div class="p-4 flex flex-col justify-between h-full">
+            <h2 class="text-lg text-neutral-100 font-semibold mb-1 reveal-right-to-left">Auth-pages/Access-pages</h2>
+            <br>
+            <p class="text-sm text-neutral-400 flex-grow reveal-right-to-left">
+              Clean and responsive Login, Signup, and Contact Us pages built using HTML, Tailwind CSS and
+              React JS enabling user authentication and communication.
+            </p>
+            <button
+              class="mt-4 bg-zinc-500 hover:bg-neutral-600 text-white px-4 py-2 rounded-lg transition duration-200 reveal-right-to-left">
+              EXPLORE
+            </button>
+          </div>
+        </div>
+
+
+        <!-- Card 3 -->
+
+        <div class="bg-pink-950 rounded-lg shadow-md overflow-hidden flex flex-col reveal-right-to-left">
+          <img src="todo.jpeg" class="h-full">
+
+          <div class="p-4 flex flex-col justify-between">
+            <h2 class="text-lg text-neutral-100 font-semibold mb-1 reveal-right-to-left">TO-DO List</h2><br>
+            <p class="text-sm text-neutral-400 flex-grow reveal-right-to-left">
+              A simple and responsive To-Do List app built using HTML, Tailwind CSS, and
+              React JavaScript, allowing users to add, mark, and delete tasks to manage daily activities efficiently
+            </p>
+            <button
+              class="mt-4 bg-zinc-500 hover:bg-neutral-600 text-white px-4 py-2 rounded-lg transition duration-200 reveal-right-to-left">
+              EXPLORE
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="flex absolute space-x-8 pr-[7rem] pt-[9rem] pb-[40rem]" id="res">
+      <div class="ml-[46vh] space-y-4 reveal">
+        <button
+          class="border border-neutral-500 py-2 px-9 text-neutral-500 hover:bg-zinc-950
+                   transition duration-200 hover:text-white hover:border-white rounded-full text-sm font-bold cursor-pointer reveal">
+          Resume
+        </button>
+
+        <div class="w-[41rem] top-[200px] bg-black text-white p-6 rounded-xl shadow-lg opacity-50 reveal">
+          <h2 class="text-3xl font-bold mb-4 reveal">Education and Practical Experiences</h2>
+          <p class="text-neutral-400 mb-6 reveal">
+            My academic background has provided a strong foundation in core concepts, while hands-on experiences through
+            internships,
+            projects, and real-world applications have sharpened my skills.
+          </p>
+
+          <h3 class="text-2xl font-semibold mb-4 reveal">My Education</h3>
+
+          <!-- Experience 1 -->
+          <div class="mb-6 reveal">
+            <h4 class="text-lg font-semibold reveal"> BCA – SMS </h4>
+            <p class="text-sm text-gray-400 reveal">Jun 2024 – Present</p>
+            <p class="text-sm text-gray-300 mt-2 reveal">
+              Built interactive UIs using Tailwind CSS and React. Collaborated with designers to translate wireframes
+              into responsive components.
+            </p>
+          </div>
+
+          <!-- Experience 2 -->
+          <div>
+            <h4 class="text-lg font-semibold reveal"> Intern– Digipodium</h4>
+            <p class="text-sm text-gray-400 reveal">Jun 2025 – Present </p>
+            <p class="text-sm text-gray-300 mt-2 reveal">
+              Completed projects with HTML, CSS, and JavaScript. Practiced Git version control and deployed static
+              pages.
+            </p>
+          </div>
+        </div>
+      </div>
+
+
+      <div
+        class="flex flex-col items-center w-64 bg-black opacity-50 rounded-xl shadow-lg p-4 border border-gray-200 reveal-right-to-left">
+        <h1 class="text-neutral-100 text-3xl font-bold reveal-right-to-left">Tools Used</h1>
+        <div><br>
+          <h2 class="font-semibold text-neutral-300 reveal-right-to-left">HTML</h2>
+          <!-- Image 1 -->
+          <img src="htmlll.jpg" alt="Image 1"
+            class="mb-2 rounded-lg h-16 w-16 cursor-pointer  transition duration-200 reveal-right-to-left">
+
+          <h2 class="font-semibold text-neutral-300 reveal-right-to-left">CSS</h2>
+          <!-- Image 2 -->
+          <img src="csssssss.png" alt="Image 2"
+            class="mb-4 rounded-lg h-16 w-16 cursor-pointer  transition duration-200 reveal-right-to-left">
+
+          <h2 class="font-semibold text-neutral-300 reveal-right-to-left">JavaScript</h2>
+          <!-- Image 3 -->
+          <img src="js.png" alt="Image 3"
+            class="mb-4 rounded-lg h-16 w-16 cursor-pointer  transition duration-200 reveal-right-to-left">
+
+          <h2 class="font-semibold text-neutral-300 reveal-right-to-left">React</h2>
+          <!-- Image 4 -->
+          <img src="reactttt.png" alt="Image 4"
+            class="mb-4 rounded-lg h-16 w-16 cursor-pointer  transition duration-200 reveal-right-to-left">
+
+
+        </div>
+      </div>
+    </section>
+
+
+    <section class="flex relative space-x-8 pr-[7rem] pt-[60rem] pb-[5rem] reveal">
+      <article class="ml-[46vh] space-y-4 reveal">
+        <button
+          class="border border-neutral-500 py-2 px-9 text-neutral-500 hover:bg-zinc-950
+                   transition duration-200 hover:text-white hover:border-white rounded-full text-sm font-bold  cursor-pointer reveal"
+          id="contact">
+          Contact
+        </button>
+
+        <div class="bg-black opacity-50 shadow-lg rounded-xl p-6 w-[600px] max-w-full mx-auto space-y-9">
+          <h2 class="text-xl font-semibold text-gray-600 reveal">Contact Me</h2>
+
+          <form class="space-y-3 reveal">
+            <div class="reveal">
+              <label class="block text-sm text-gray-600 mb-1" for="name">Name</label>
+              <input type="text" id="name"
+                class="w-full border border-neutral-800 bg-neutral-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-neutral-500"
+                placeholder="Your name">
+            </div>
+
+            <div class="reveal">
+              <label class="block text-sm text-gray-600 mb-1" for="email">Email</label>
+              <input type="email" id="email"
+                class="w-full border bg-neutral-700 border-neutral-800 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-neutral-500"
+                placeholder="your@email.com">
+            </div>
+
+            <div class="reveal">
+              <label class="block text-sm text-gray-600 mb-1" for="message">Message</label>
+              <textarea id="message" rows="4"
+                class="w-full border border-neutral-800 bg-neutral-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-neutral-500"
+                placeholder="Your message..."></textarea>
+            </div>
+
+            <button type="submit"
+              class="bg-zinc-500 hover:bg-neutral-600 text-white px-4 py-2 rounded-lg transition reveal">
+              Send Message
+            </button>
+          </form>
+        </div>
+
+      </article>
+
+      <div
+        class="flex flex-col justify-start items-start w-72 bg-black opacity-50 rounded-xl shadow-lg p-4 border border-neutral-500 reveal-right-to-left">
+        <h1 class="text-2xl font-semibold text-neutral-400 reveal-right-to-left">Join here for more info-</h1><br>
+        <div class="text-lg text-neutral-500 font-medium reveal-right-to-left">
+          <img src="https://i.pinimg.com/736x/c4/d3/ed/c4d3ed9d48ee3d92225b3545813d8bb6.jpg"
+            class=" rounded-xl w-16 reveal-right-to-left">
+          <p>+91 9569118228</p>
+        </div>
+        <div class="text-lg text-neutral-500 font-medium reveal-right-to-left">
+          <img src="https://i.pinimg.com/736x/49/32/80/49328097f84b5b6d80ffe0c104e4f429.jpg"
+            class=" rounded-xl w-16 reveal-right-to-left">
+          <p>samriddhigupta</p>
+        </div>
+        <div class="text-lg text-neutral-500 font-medium reveal-right-to-left">
+          <img src="https://i.pinimg.com/736x/49/ca/99/49ca990f2d74a238c74ea6dfaf92e067.jpg"
+            class="h-16 w-16 reveal-right-to-left">
+          <p>- samriddhig1406</p>
+        </div>
+        <div class="text-lg text-neutral-500 font-medium reveal-right-to-left">
+          <img src="https://i.pinimg.com/736x/95/8d/b2/958db2000c5908d059024f15b812ab96.jpg"
+            class=" rounded-xl w-16 reveal-right-to-left">
+          <p>samriddhig1406@gmail.com</p>
+        </div>
+
+
+      </div>
+    </section>
+  </div>
+
+</body>
+
+</html>
